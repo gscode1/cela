@@ -40,7 +40,7 @@ ARG TARGETARCH
 USER root
 # Google serves only its current Chrome, so this pin expires within weeks. .github/workflows/chrome-bump.yml opens the PR
 # that moves it (hack/chrome-bump.mjs); a build against an expired pin fails with the message below.
-ARG CHROME_VERSION=158.0.8127.88-1
+ARG CHROME_VERSION=158.0.8127.107-1
 # Commands run as uid 1000, user `pi` (added below): dbus and the toolkits look the user up and need a passwd entry, and HOME
 # must be writable (images/sandbox/Dockerfile, issue #324). Caches go to the workspace volume, not the root filesystem.
 ENV HOME=/home/pi \
