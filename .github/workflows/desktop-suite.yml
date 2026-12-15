@@ -1,5 +1,5 @@
 # Runs the desktop-web suite (hack/desktop-web-suite.sh over images/sandbox-desktop/test-pages, issue #489) in a container of
-# the sandbox-desktop image. Not on every push: nightly (main), by hand, and on pull requests that carry the label
+# the sandbox-desktop image. Not on every push: by hand and on pull requests that carry the label
 # `desktop-suite` (add it to a PR that touches images/sandbox-desktop or packages/ that feed desktop-web).
 #
 # The image is built IN this job for linux/amd64 from the commit under test, as kind.yml does, rather than pulled from
@@ -9,8 +9,6 @@
 name: desktop-suite
 
 on:
-  schedule:
-    - cron: "43 3 * * *"
   workflow_dispatch:
   pull_request:
     types: [labeled, synchronize, reopened]

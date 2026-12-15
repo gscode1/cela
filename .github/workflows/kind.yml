@@ -7,7 +7,7 @@ name: kind
 #
 # kind-cilium (issue #139): the same install on a cluster with Cilium instead of kindnet (hack/kind-up.sh --cni cilium), where
 # the isolation probe must report enforced and a sandbox must not reach the node (API server, kubelet). Heavier, so it runs
-# on main, nightly and by hand, not on every pull request.
+# on main and by hand, not on every pull request.
 on:
   push:
     branches: [main]
@@ -21,8 +21,6 @@ on:
       - "!**/*.md"
       - "images/**"
       - "packages/**"
-  schedule:
-    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +38,6 @@ env:
 
 jobs:
   kind:
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
