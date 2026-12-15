@@ -191,7 +191,7 @@ Network policy probe (run only by the orchestrator, at start and on demand throu
   disabled OneCLI and both policy providers; pod-security checks on the **rendered** chart
   (`packages/orchestrator/test/pod-security.test.ts` renders the charts and scans `tests/e2e/`); kind (amd64, kindnet, `standard` policy,
   runc, OneCLI disabled) running install, smoke, orchestrator restart and sandbox replacement.
-- Nightly or release: kind with Cilium and bundled OneCLI; the full `all` suite and `shards`; external DB; arm64.
+- Release (no nightly schedule): kind with Cilium and bundled OneCLI; the full `all` suite and `shards`; external DB; arm64.
   Real-model, MCP and private-repo tests run only with protected credentials, never on untrusted PRs.
 - e2e helpers: the suites call `kubectl exec pi-pg-1 -c postgres -- psql ... app` and wait for a CNPG `Cluster`
   (`run-phase3/4/4b/4c/mcp/shards.sh`). Add a database helper that does not depend on the backend.
@@ -257,13 +257,13 @@ Each slice follows AGENT.md: issue, branch, `pnpm check`, PR. "Done when" is the
      kubelet, etcd), although the policy excepts the private ranges. The probe's `kube-api` target is therefore `reachable`.
      A second node does not change that. So "enforced on kindnet" in the slice 9 text does not hold for the API server;
      the smoke test fails on any other reachable target and warns about `kube-api`, and `NETPOL_ENFORCED=1` stays for
-     Cilium (the nightly lane). Whether the probe should treat that target as not applicable on a CNI that does not
+     Cilium (the main lane). Whether the probe should treat that target as not applicable on a CNI that does not
      filter hostNetwork Pods is an open point for the probe (slice 9).
      Issue #138 adds localhost ports on kind (session API 8080, OneCLI 10254 and 10256) without port-forward, behind a /32
      ingress rule for the Docker gateway of the kind network ([ADR 0022 addendum](decisions/0022-bundled-onecli.md)).
      The kindnet limit above is unchanged by it: a sandbox still reaches the node's own ports.
      Issue #139 adds the Cilium lane: `hack/kind-up.sh --cni cilium` and the `kind-cilium` job of the kind workflow (on
-     main, nightly and by hand). The probe reports `enforced` there, including `kube-api`, and `hack/kind-smoke.sh` checks
+     main and by hand). The probe reports `enforced` there, including `kube-api`, and `hack/kind-smoke.sh` checks
      from a real sandbox that the node's API server (:6443) and kubelet (:10250) are blocked (on kindnet it only warns).
 9. **Isolation probe.**
    - The orchestrator runs the probe at start and on `POST /admin/status/probe`, and writes `enforced | not-enforced |
@@ -383,7 +383,7 @@ A read-only review of this plan (medium effort), with its claims checked against
 What it changed:
 - `networkPolicy.provider: standard` needs an orchestrator egress rule to the API server, or the orchestrator cannot
   create SandboxClaims under `default-deny-all` (D7). kindnet does enforce NetworkPolicy since kind v0.24.0, which
-  settles the open point; PR CI runs kindnet with `standard`, and Cilium runs nightly.
+  settles the open point; PR CI runs kindnet with `standard`, and Cilium runs on main.
 - Bundled Postgres becomes its own release, because OneCLI needs its database before the app installs (D1, section 4).
 - The OneCLI chart's real requirements: `externalUrl`, generated or existing secrets, `DATABASE_URL`, OCI-only chart,
   `<release>-gateway`/`-api` Services, and the CA Secret that holds the key. Plus open sign-up until the bootstrap

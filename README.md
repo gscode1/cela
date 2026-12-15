@@ -142,7 +142,7 @@ your current one. **Not for real use:** the sandboxes run under runc, not gVisor
 ([values-kind.yaml](charts/cela/values-kind.yaml)). kindnet blocks the sandbox's access to Postgres and the
 orchestrator, but not to hostNetwork Pods (the Kubernetes API server, kubelet, etcd), so the probe reports `not-enforced`
 on kind because the `kube-api` target is reachable; the smoke test accepts that one finding and fails on any other.
-CI runs this on every pull request, and the Cilium lane on main, nightly and by hand ([workflow](.github/workflows/kind.yml)).
+CI runs this on every pull request, and the Cilium lane on main and by hand ([workflow](.github/workflows/kind.yml)).
 
 The scripts run on macOS (Docker Desktop) and Linux. CI uses Ubuntu 24.04 with rootful Docker. On Linux:
 
